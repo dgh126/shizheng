@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>岭南广府文脉传承 | 粤韵风华 · 文脉永续</title>
+    <!-- 引入 Google Fonts 提升字体质感 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Serif SC', system-ui, -apple-system, sans-serif;
+            background: #fef9f0;
+            color: #2e241f;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0e7da;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bc9a6c;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* 头部导航 */
+        .header {
+            background: #fffaf3;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo i {
+            font-size: 32px;
+            color: #c17b4a;
+        }
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #9e5e2c, #c98a5a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #4b3b2e;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+            cursor: pointer;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #c17b4a;
+            border-bottom-color: #c17b4a;
+        }
+
+        section {
+            padding: 72px 0;
+            border-bottom: 1px solid #f0e3d6;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            font-family: 'Noto Serif SC', serif;
+            text-align: center;
+            margin-bottom: 48px;
+            position: relative;
+            color: #3b2a1f;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #d9b48b;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        /* 卡片网格 */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 28px 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            transition: all 0.25s ease;
+            border: 1px solid #f2e5d8;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 30px rgba(0,0,0,0.08);
+            border-color: #e6cfb5;
+        }
+        .card-icon {
+            font-size: 42px;
+            color: #c17b4a;
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        .card p {
+            color: #5a4a3a;
+            line-height: 1.6;
+        }
+        .detail-hint {
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: #b87a4c;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        /* 视频区域 */
+        .video-showcase {
+            background: #faf3ea;
+            border-radius: 48px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: #1e1915;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .video-caption {
+            padding: 24px 32px;
+            background: white;
+            text-align: center;
+            font-weight: 500;
+            font-size: 1.1rem;
+            color: #4e3c2c;
+            border-top: 1px solid #eedfcb;
+        }
+
+        /* 教学区域 */
+        .teaching-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 36px;
+            margin-top: 20px;
+        }
+        .teaching-item {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 36px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.08);
+            border: 1px solid #f1e2d2;
+            cursor: pointer;
+        }
+        .teaching-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 28px -12px rgba(0,0,0,0.15);
+        }
+        .teaching-img {
+            background: #dccbb8;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 54px;
+            color: #7a5a3e;
+        }
+        .teaching-content {
+            padding: 28px 24px 32px;
+        }
+        .teaching-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .badge {
+            display: inline-block;
+            background: #eedfcb;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #a56e3e;
+            margin-bottom: 16px;
+        }
+        .teaching-content p {
+            margin-bottom: 24px;
+            color: #5c4a38;
+        }
+        .btn-learn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff0e4;
+            padding: 10px 20px;
+            border-radius: 40px;
+            color: #b4682d;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            border: 1px solid #e3cfbb;
+            pointer-events: auto;
+        }
+        .btn-learn i {
+            transition: transform 0.2s;
+        }
+        .btn-learn:hover {
+            background: #e9daca;
+            border-color: #cfa878;
+            color: #8b4e1f;
+        }
+
+        /* 谚语区域 */
+        .proverb-section {
+            background: #e8ddcf30;
+            border-radius: 60px;
+            text-align: center;
+            margin: 24px 0 40px;
+            padding: 40px 28px;
+        }
+        .proverb-text {
+            font-size: 1.45rem;
+            font-style: italic;
+            font-family: 'Noto Serif SC', serif;
+            color: #5c3e28;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            line-height: 1.5;
+        }
+
+        /* 模态框 (详细内容弹窗) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.2s;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-container {
+            background: #fffcf7;
+            max-width: 650px;
+            width: 90%;
+            border-radius: 48px;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: modalFadeIn 0.3s ease;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+        }
+        @keyframes modalFadeIn {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .modal-header {
+            padding: 24px 28px 12px 28px;
+            border-bottom: 1px solid #f0e2d4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #4f3522;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #b18b68;
+            transition: 0.2s;
+        }
+        .modal-close:hover {
+            color: #8b5a34;
+        }
+        .modal-body {
+            padding: 24px 28px 36px;
+            overflow-y: auto;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #2e2a27;
+        }
+        .modal-body p {
+            margin-bottom: 16px;
+        }
+        .modal-body i.fa, .modal-body i.far {
+            color: #c17b4a;
+            margin-right: 8px;
+        }
+        .modal-body .detail-img {
+            background: #e7d9cd;
+            border-radius: 28px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 48px;
+            color: #b47c4a;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #2c241e;
+            color: #cfbfae;
+            padding: 48px 0 32px;
+            text-align: center;
+        }
+        .footer .social i {
+            font-size: 22px;
+            margin: 0 12px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .go-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #c98a5a;
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 99;
+        }
+        .go-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        @media (max-width: 780px) {
+            .container { padding: 0 24px; }
+            .nav-bar { flex-direction: column; gap: 12px; }
+            .section-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <div class="container">
+        <div class="nav-bar">
+            <div class="logo">
+                <i class="fas fa-landmark"></i>
+                <h1>岭南·广府文脉</h1>
+            </div>
+            <div class="nav-links">
+                <a class="nav-link" data-target="intro">文脉介绍</a>
+                <a class="nav-link" data-target="video">影像岭南</a>
+                <a class="nav-link" data-target="teaching">教学传承</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main>
+    <div style="background: linear-gradient(100deg, #f6ede3 0%, #fef7ef 100%);">
+        <div class="container" style="padding: 48px 0 24px;">
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <i class="fas fa-dragon" style="font-size: 48px; color: #cb8b58; margin-bottom: 16px; display: inline-block;"></i>
+                <h2 style="font-size: 2.2rem; font-weight: 700; font-family: 'Noto Serif SC',serif;">粤韵风华 文脉永续</h2>
+                <p style="font-size: 1.1rem; margin-top: 18px; color: #5f4c3a;">触摸千年岭南根魂，传承广府生活智慧与艺术精粹 —— 点击任意卡片或课程，了解更多详情</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 文脉介绍部分 -->
+    <section id="intro">
+        <div class="container">
+            <div class="section-title">🏮 广府文脉 · 源远流长</div>
+            <div class="intro-grid">
+                <div class="card" data-detail="history">
+                    <div class="card-icon"><i class="fas fa-university"></i></div>
+                    <h3>历史溯源</h3>
+                    <p>广府文化以广州为核心，涵盖珠三角及港澳地区，融合百越土著、中原移民与海洋文明，形成独特的岭南广府民系...</p>
+                    <span class="detail-hint"><i class="fas fa-mouse-pointer"></i> 点击查看详情</span>
+                </div>
+                <div class="card" data-detail="language">
+                    <div class="card-icon"><i class="fas fa-comments"></i></div>
+                    <h3>粤语·粤韵</h3>
+                    <p>粤语（广府话）保留中古汉语九声六调，是广府文化的活化石。粤剧、粤曲、讲古声声入耳...</p>
+                    <span class="detail-hint"><i class="fas fa-mouse-pointer"></i> 点击查看详情</span>
+                </div>
+                <div class="card" data-detail="food">
+                    <div class="card-icon"><i class="fas fa-utensils"></i></div>
+                    <h3>广府食俗</h3>
+                    <p>“食在广州”名扬四海，早茶文化、老火靓汤、肠粉烧腊……一盅两件，饮茶倾计...</p>
+                    <span class="detail-hint"><i class="fas fa-mouse-pointer"></i> 点击查看详情</span>
+                </div>
+                <div class="card" data-detail="heritage">
+                    <div class="card-icon"><i class="fas fa-palette"></i></div>
+                    <h3>非遗技艺</h3>
+                    <p>广彩、广绣、牙雕、灰塑、醒狮、赛龙舟……巧匠辈出，艳丽中见细腻。醒狮一跃振精神...</p>
+                    <span class="detail-hint"><i class="fas fa-mouse-pointer"></i> 点击查看详情</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 视频介绍板块 -->
+    <section id="video" style="background: #fcf6ef;">
+        <div class="container">
+            <div class="section-title">📺 映像岭南 · 感受广府</div>
+            <div class="video-showcase">
+                <div class="video-wrapper">
+                    <iframe src="https://player.bilibili.com/player.html?bvid=BV1Jt411H7xK&page=1&high_quality=1&autoplay=0" 
+                            title="广府文化纪录片精选" frameborder="0" 
+                            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen></iframe>
+                </div>
+                <div class="video-caption">
+                    <i class="fas fa-film"></i> 纪录片《广府春秋》选段 · 漫步骑楼老街，聆听粤韵声腔
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教学介绍板块 -->
+    <section id="teaching">
+        <div class="container">
+            <div class="section-title">📖 教学传承 · 学而时习</div>
+            <p style="text-align: center; max-width: 720px; margin: -20px auto 48px; color: #6a5340;">从零基础感受广府文化魅力，线上线下研习课程，让传统手工艺、方言艺术薪火相传。点击课程卡片获取详细教学大纲。</p>
+            <div class="teaching-grid">
+                <div class="teaching-item" data-teach="yueyu">
+                    <div class="teaching-img"><i class="fas fa-language" style="font-size: 64px;"></i></div>
+                    <div class="teaching-content">
+                        <div class="badge">🎓 零基础·热门课程</div>
+                        <h3>粤语文化通识课</h3>
+                        <p>掌握粤语拼音与日常会话，学唱经典粤剧小曲，了解广府俚语典故。名师带路...</p>
+                        <span class="btn-learn">点击查看详情 <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+                <div class="teaching-item" data-teach="lion">
+                    <div class="teaching-img"><i class="fas fa-drumstick-bite" style="font-size: 58px;"></i></div>
+                    <div class="teaching-content">
+                        <div class="badge">🦁 非遗·实践教学</div>
+                        <h3>广府醒狮·鼓点功夫</h3>
+                        <p>从基本功到舞狮套路，融合武术与鼓乐，传承“狮王”精神。线下工作坊与线上动作拆解...</p>
+                        <span class="btn-learn">点击查看详情 <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+                <div class="teaching-item" data-teach="guangcai">
+                    <div class="teaching-img"><i class="fas fa-paintbrush-fine" style="font-size: 58px;"></i></div>
+                    <div class="teaching-content">
+                        <div class="badge">🎨 手工艺·传承班</div>
+                        <h3>广彩瓷绘体验</h3>
+                        <p>非遗传承人亲授广彩绘制技巧，体验勾线、填色、织金，完成一件属于自己的岭南瓷器...</p>
+                        <span class="btn-learn">点击查看详情 <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+                <div class="teaching-item" data-teach="opera">
+                    <div class="teaching-img"><i class="fas fa-mask" style="font-size: 58px;"></i></div>
+                    <div class="teaching-content">
+                        <div class="badge">🎭 戏曲·经典传承</div>
+                        <h3>粤剧艺术研习</h3>
+                        <p>学习子喉平喉、水袖功、扇子功，解析《帝女花》等经典唱段，传承南国红豆风韵...</p>
+                        <span class="btn-learn">点击查看详情 <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="proverb-section">
+                <div class="proverb-text">
+                    <i class="fas fa-chalkboard-user" style="margin-right: 10px;"></i> 
+                    “纸上得来终觉浅，绝知此事要躬行。” 广府文化教学基地包括粤剧艺术博物馆、永庆坊非遗体验中心等，定期举办工作坊。
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="social">
+            <i class="fab fa-weixin"></i>
+            <i class="fab fa-weibo"></i>
+            <i class="fab fa-bilibili"></i>
+        </div>
+        <p style="margin: 24px 0 12px;">🌿 传承岭南文脉 · 弘扬广府文化 | 教学合作与公益课程请联系相关机构</p>
+        <p style="font-size: 0.85rem;">© 2025 岭南广府文脉传承计划 | 匠心守艺 薪火相传</p>
+    </div>
+</footer>
+<div class="go-top" id="goTopBtn"><i class="fas fa-chevron-up"></i></div>
+
+<!-- 模态框 -->
+<div class="modal-overlay" id="detailModal">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3 id="modalTitle">详细内容</h3>
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody">
+            <p>加载详细资料中...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 详细内容映射库（扩展的详细介绍）
+    const detailMap = {
+        // 文脉卡片
+        history: {
+            title: "📜 广府历史溯源",
+            content: `<p><i class="fas fa-map-marked-alt"></i> 广府地区古为百越之地，秦统一岭南后设南海郡，赵佗建立南越国，融合中原文化与土著文化。唐宋时期海上丝绸之路兴盛，广州成为东方大港，中外文化交融塑造了开放包容的广府底色。明清时期，广府商贸繁荣，十三行“一口通商”影响全球。近代更是革命摇篮，从虎门销烟到黄花岗起义，文脉中始终激荡着敢为人先的精神。</p>
+            <div class="detail-img"><i class="fas fa-landmark"></i> 陈家祠 · 岭南建筑瑰宝</div>
+            <p>今日广府地区保留大量历史遗迹：光孝寺、六榕塔、余荫山房等，每一处砖瓦都诉说千年故事。广府人重传统、崇创新，这种独特的文化基因至今仍鲜活。</p>`
+        },
+        language: {
+            title: "🗣️ 粤语 · 九声六调传雅韵",
+            content: `<p><i class="fas fa-book-open"></i> 粤语是广府文化最重要的载体，保留入声及完整声调系统，与唐宋音韵高度契合。粤语有“岭南雅言”之称，现存大量古汉语词汇，如“企”（站）、“颈”（脖子）等。粤剧、粤讴、南音等说唱艺术均以粤语演唱，极具韵味。</p>
+            <div class="detail-img"><i class="fas fa-microphone-alt"></i> 经典粤剧《帝女花》唱段赏析</div>
+            <p>目前全球有近一亿人使用粤语，联合国教科文组织将其认定为语言而非方言。学习粤语不仅是掌握沟通工具，更是理解广府思维方式和审美情趣的钥匙。</p>`
+        },
+        food: {
+            title: "🍵 广府食俗 · 食在广州",
+            content: `<p><i class="fas fa-mug-hot"></i> 广府饮食文化讲究“不时不食，原汁原味”。早茶文化是最具代表性的社交场景，“一盅两件”包含虾饺、干蒸烧卖、叉烧包等点心，配以普洱或铁观音。老火靓汤用砂锅慢炖数小时，融药材与食材精华。</p>
+            <div class="detail-img"><i class="fas fa-egg"></i> 广式烧腊 · 蜜汁叉烧</div>
+            <p>除了传统酒楼，街头肠粉、云吞面、牛杂、糖水铺共同构成广府饮食版图。联合国授予广州“美食之都”称号，广府味道持续传承与创新。</p>`
+        },
+        heritage: {
+            title: "🎭 非遗技艺 · 匠心传世",
+            content: `<p><i class="fas fa-hand-sparkles"></i> 广府地区拥有国家级非遗项目数十项：广彩（广州织金彩瓷）色彩富丽、广绣构图饱满、牙雕精细绝伦；醒狮融合武术与舞蹈，每逢节庆鼓声震天；赛龙舟体现宗族凝聚力，龙舟饭更是独特的民俗盛宴。</p>
+            <div class="detail-img"><i class="fas fa-lion"></i> 醒狮 · 高桩采青</div>
+            <p>此外还有灰塑、砖雕、粤剧、咏春拳等，每一门技艺背后都有一代代守艺人默默耕耘，非遗进校园、传承人扶持计划正让古老技艺焕发新生。</p>`
+        },
+        // 教学详细内容
+        yueyu: {
+            title: "📖 粤语文化通识课 (详细教学方案)",
+            content: `<p><i class="fas fa-chalkboard"></i> <strong>课程架构：</strong> 12周系统课程，包含粤拼基础（声母韵母九声调）、生活场景对话（茶楼点餐、问路购物）、粤语流行曲歌词赏析、经典粤剧唱段模仿、广府俗语及歇后语。</p>
+            <p><i class="fas fa-video"></i> <strong>教学方式：</strong> 线上直播互动+课后小程序打卡练习+线下粤语角文化沙龙。由广府文化研究专家与粤语播音员联合授课。</p>
+            <p><i class="fas fa-trophy"></i> <strong>成果：</strong> 结业可完成基础对话，理解粤语影视剧大意，并自选一首粤曲或粤语歌进行展示。</p>
+            <div class="detail-img"><i class="fas fa-comment-dots"></i> “得闲饮茶” —— 地道广府问候语</div>`
+        },
+        lion: {
+            title: "🦁 广府醒狮·鼓点功夫 详细教学计划",
+            content: `<p><i class="fas fa-fist-raised"></i> <strong>模块一：基本功</strong> 扎马步、弓步、麒麟步，配合南拳基础招式，增强体能；<strong>模块二：鼓乐节奏</strong> 学习三星鼓、七星鼓等传统鼓点，掌握与狮头动作的配合；<strong>模块三：狮型神态</strong> 喜、怒、醉、醒等表情与步法，青阵采青技巧。</p>
+            <p><i class="fas fa-users"></i> <strong>实践安排：</strong> 每周末线下武馆集训，寒暑假开展“少年醒狮团”夏令营，优秀学员可参与民俗表演。同时提供线上分解教学视频库，永久回看。</p>
+            <div class="detail-img"><i class="fas fa-drum"></i> 传统狮鼓 · 节奏铿锵</div>`
+        },
+        guangcai: {
+            title: "🎨 广彩瓷绘体验工坊 (详细课程)",
+            content: `<p><i class="fas fa-palette"></i> <strong>课程特色：</strong> 由省级广彩传承人团队执教，从白瓷胎描线开始，学习“长行人物”“折色花卉”等广彩典型技法。课程包含陶瓷历史讲解、颜料特性、烧制工艺。</p>
+            <p><i class="fas fa-clock"></i> <strong>课时安排：</strong> 共6次课（每次3小时），学员完成一件广彩茶杯或圆盘作品，并参与结业展览。提供全套工具与烧制服务。</p>
+            <p><i class="fas fa-store"></i> <strong>研学地点：</strong> 广州荔湾永庆坊非遗工作室，可同时体验广绣、榄雕等周边项目。</p>
+            <div class="detail-img"><i class="fas fa-china"></i> 广彩精品 · 织金满绘</div>`
+        },
+        opera: {
+            title: "🎭 粤剧艺术研习班 (进阶教学)",
+            content: `<p><i class="fas fa-music"></i> <strong>唱腔专项：</strong> 平喉（男角）、子喉（女角）发声训练，经典曲目《帝女花》《紫钗记》逐句教唱。<strong>身段表演：</strong> 水袖功、扇子功、把子功，结合折子戏片段排练。</p>
+            <p><i class="fas fa-calendar-alt"></i> <strong>学期规划：</strong> 半年制（共48课时），周末授课，由广东粤剧院在职演员指导。优秀学员可参与社区惠民演出，推荐参加少儿粤剧传承大赛。</p>
+            <p>此外，线上提供粤剧脸谱、服饰知识讲座，不定期安排后台探班活动，深入体验梨园魅力。</p>
+            <div class="detail-img"><i class="fas fa-feather-alt"></i> 粤剧头饰 · 点翠工艺</div>`
+        }
+    };
+
+    // 获取模态框元素
+    const modal = document.getElementById('detailModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openModal(key) {
+        const data = detailMap[key];
+        if(data) {
+            modalTitle.innerHTML = data.title;
+            modalBody.innerHTML = data.content;
+        } else {
+            modalTitle.innerHTML = "详细内容";
+            modalBody.innerHTML = `<p>暂未收录更多信息，请亲临文化馆或留意官方发布。</p>`;
+        }
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // 绑定卡片点击事件 (文脉介绍)
+    document.querySelectorAll('.card').forEach(card => {
+        const detailType = card.getAttribute('data-detail');
+        if(detailType) {
+            card.addEventListener('click', (e) => {
+                // 防止点到内部按钮冒泡（但卡片内无按钮，安全）
+                openModal(detailType);
+            });
+        }
+    });
+
+    // 绑定教学卡片点击事件 (教学详情)
+    document.querySelectorAll('.teaching-item').forEach(item => {
+        const teachKey = item.getAttribute('data-teach');
+        if(teachKey) {
+            item.addEventListener('click', (e) => {
+                // 如果点击的是 .btn-learn 区域，同样触发（防止冒泡问题，统一触发）
+                e.stopPropagation(); 
+                openModal(teachKey);
+            });
+            // 另外确保内部按钮点击也触发同样效果（因为按钮也是item的一部分）
+            const btn = item.querySelector('.btn-learn');
+            if(btn) {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openModal(teachKey);
+                });
+            }
+        }
+    });
+
+    // 关闭模态框事件
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if(e.target === modal) closeModal();
+    });
+
+    // 平滑导航滚动 + 高亮 (优化)
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('data-target');
+            const targetElem = document.getElementById(targetId);
+            if(targetElem) {
+                targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // 回到顶部
+    const goTopBtn = document.getElementById('goTopBtn');
+    window.addEventListener('scroll', () => {
+        if(window.scrollY > 500) goTopBtn.classList.add('show');
+        else goTopBtn.classList.remove('show');
+    });
+    goTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // 导航高亮滚动检测
+    const sections = document.querySelectorAll('section');
+    function updateActive() {
+        let current = '';
+        const scrollPos = window.scrollY + 130;
+        sections.forEach(sec => {
+            const top = sec.offsetTop, bottom = top + sec.clientHeight;
+            if(scrollPos >= top && scrollPos < bottom) current = sec.getAttribute('id');
+        });
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('active');
+            if(link.getAttribute('data-target') === current) link.classList.add('active');
+        });
+    }
+    window.addEventListener('scroll', updateActive);
+    window.addEventListener('load', updateActive);
+</script>
+</body>
+</html>
